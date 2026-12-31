@@ -1,0 +1,29 @@
+{
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.2",
+    "@fontsource/fraunces": "^6.0.3",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "axios": "^1.23.0",
+    "canvas-confetti": "^1.9.4",
+    "dompurify": "^3.5.2",
+    "framer-motion": "^15.0.4",
+    "lucide-react": "^1.97.0",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "recharts": "^3.11.3",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "prettier-plugin-java": "^2.12.0"
+  }
+}

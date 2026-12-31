@@ -1,0 +1,502 @@
+{
+  "info": {
+    "name": "ReadQuest",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "email",
+      "value": ""
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "bookId",
+      "value": ""
+    },
+    {
+      "key": "sessionId",
+      "value": ""
+    },
+    {
+      "key": "noteId",
+      "value": ""
+    },
+    {
+      "key": "actionId",
+      "value": ""
+    },
+    {
+      "key": "notificationId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /api/settings",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/settings",
+        "header": []
+      }
+    },
+    {
+      "name": "PUT /api/settings",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/settings",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Reader\",\n  \"zone\": \"Asia/Kolkata\",\n  \"enabled\": true,\n  \"reminderTime\": \"19:00\"\n}"
+        }
+      }
+    },
+    {
+      "name": "PUT /api/reading-logs/{id}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/reading-logs/{{sessionId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookId\": \"{{bookId}}\",\n  \"pages\": 32,\n  \"date\": \"2026-01-01\",\n  \"minutes\": 20\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE /api/reading-logs/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/reading-logs/{{sessionId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "PUT /api/notifications/{id}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/notifications/{{notificationId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "PUT /api/notes/{id}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/notes/{{noteId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Chapter one\",\n  \"kind\": \"Chapter\",\n  \"body\": \"<b>My takeaway</b>\"\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE /api/notes/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/notes/{{noteId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "PUT /api/learning-actions/{id}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/learning-actions/{{actionId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookId\": \"{{bookId}}\",\n  \"lesson\": \"Practice daily\",\n  \"status\": \"Pending\"\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE /api/learning-actions/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/learning-actions/{{actionId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /api/books/{id}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/books/{{bookId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "PUT /api/books/{id}",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/books/{{bookId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Atomic Habits\",\n  \"author\": \"James Clear\",\n  \"pages\": 320,\n  \"days\": 10,\n  \"startDate\": \"2026-01-01\"\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE /api/books/{id}",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/books/{{bookId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "PUT /api/books/{id}/review",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/api/books/{{bookId}}/review",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rating\": 5,\n  \"recommend\": true,\n  \"review\": \"My thoughts\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /api/reading-logs",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reading-logs",
+        "header": []
+      }
+    },
+    {
+      "name": "POST /api/reading-logs",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/reading-logs",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookId\": \"{{bookId}}\",\n  \"pages\": 32,\n  \"date\": \"2026-01-01\",\n  \"minutes\": 20\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if(pm.response.code===200) pm.collectionVariables.set('sessionId',pm.response.json().id)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/learning-actions",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/learning-actions",
+        "header": []
+      }
+    },
+    {
+      "name": "POST /api/learning-actions",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/learning-actions",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bookId\": \"{{bookId}}\",\n  \"lesson\": \"Practice daily\",\n  \"status\": \"Pending\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if(pm.response.code===200) pm.collectionVariables.set('actionId',pm.response.json().id)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/books",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/books",
+        "header": []
+      }
+    },
+    {
+      "name": "POST /api/books",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/books",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Atomic Habits\",\n  \"author\": \"James Clear\",\n  \"pages\": 320,\n  \"days\": 10,\n  \"startDate\": \"2026-01-01\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if(pm.response.code===200) pm.collectionVariables.set('bookId',pm.response.json().id)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/books/{bookId}/notes",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/books/{{bookId}}/notes",
+        "header": []
+      }
+    },
+    {
+      "name": "POST /api/books/{bookId}/notes",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/books/{{bookId}}/notes",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Chapter one\",\n  \"kind\": \"Chapter\",\n  \"body\": \"<b>My takeaway</b>\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if(pm.response.code===200) pm.collectionVariables.set('noteId',pm.response.json().id)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/auth/register",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/register",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"name\": \"Reader\",\n  \"password\": \"{{password}}\"\n}"
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if(pm.response.code===200) pm.collectionVariables.set('token',pm.response.json().token)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /api/auth/logout",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/logout",
+        "header": []
+      }
+    },
+    {
+      "name": "POST /api/auth/login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/auth/login",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"name\": \"Reader\",\n  \"password\": \"{{password}}\"\n}"
+        },
+        "auth": {
+          "type": "noauth"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if(pm.response.code===200) pm.collectionVariables.set('token',pm.response.json().token)"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /api/streaks",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/streaks",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /api/reviews",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reviews",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /api/reading-logs/book/{bookId}",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/reading-logs/book/{{sessionId}}",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /api/notifications",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/notifications",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /api/notes",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/notes",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /api/dashboard",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/dashboard",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /api/analytics/weekly",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/analytics/weekly",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /api/analytics/monthly",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/analytics/monthly",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /api/analytics/heatmap",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/analytics/heatmap",
+        "header": []
+      }
+    },
+    {
+      "name": "GET /api/achievements",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/achievements",
+        "header": []
+      }
+    }
+  ]
+}
